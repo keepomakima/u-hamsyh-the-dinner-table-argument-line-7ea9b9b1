@@ -41,14 +41,20 @@ def validate_entry(line: str) -> str | None:
     return None
 
 
+def write_entry(path: str, text: str) -> None:
+    directory = os.path.dirname(path)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 def main() -> int:
     error = validate_entry(LINE)
     if error is not None:
         sys.stderr.write(error + "\n")
         return 1
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+    write_entry(os.path.join(OUTPUT_DIR, ENTRY_FILENAME), LINE)
     return 0
 
 
